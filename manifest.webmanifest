@@ -1,0 +1,16 @@
+{
+  "name": "Little Boxes, Big Room",
+  "short_name": "Little Boxes",
+  "description": "Unpack Ollie's life, one box at a time.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6dfc0",
+  "theme_color": "#f6dfc0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

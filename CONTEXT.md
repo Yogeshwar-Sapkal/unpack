@@ -20,7 +20,7 @@ _Avoid_: Object, thing
 A moving box holding the items still to be unpacked.
 
 **Surface**:
-A part of the room that can hold items: shelf, desk, bed, wall or floor.
+A part of the room that can hold items: shelf, desk, bed, bedside table, wall or floor.
 _Avoid_: Slot, zone
 
 **Sensible spot**:

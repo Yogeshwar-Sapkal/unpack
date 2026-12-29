@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6dfc0">
+<title>Little Boxes, Big Room</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <svg id="room" viewBox="0 0 360 720" aria-label="Ollie's room, age 6"></svg>
+  <button id="albumBtn" type="button">Album</button>
+  <button id="muteBtn" type="button" aria-label="Mute sound"></button>
+  <button id="nightBtn" type="button" hidden>Goodnight</button>
+</main>
+<div id="album" role="dialog" aria-label="Album" hidden>
+  <div class="card">
+    <h2>Album</h2>
+    <figure>
+      <div id="snapshot"></div>
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <button id="closeAlbum" type="button">Back to the room</button>
+    <button id="installBtn" type="button" hidden>Add to home screen</button>
+    <button id="resetBtn" type="button" class="quiet">Pack up and start again</button>
+  </div>
+</div>
+<script src="js/art.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
