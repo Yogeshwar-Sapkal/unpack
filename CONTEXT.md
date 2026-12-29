@@ -26,3 +26,14 @@ _Avoid_: Slot, zone
 **Sensible spot**:
 The place one of the few particular items needs to be before a room counts as finished.
 _Avoid_: Correct answer, target
+
+**Room**:
+The one place unpacked during a life stage. Each life stage has exactly one.
+_Avoid_: Level, chapter
+
+**Keepsake**:
+An item that appears again in a later life stage.
+
+**Album**:
+The collection of snapshots of finished rooms, from which a room can be revisited.
+_Avoid_: Gallery, level select
