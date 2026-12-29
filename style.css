@@ -23,12 +23,22 @@ button[hidden] { display: none; }
 #albumBtn { position: absolute; top: 8px; left: 8px; }
 #muteBtn { position: absolute; top: 8px; right: 8px; padding: 0; display: grid; place-items: center; }
 #nightBtn { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); font-size: 1.15rem; padding: 0 32px; }
-#album { position: fixed; inset: 0; background: rgba(40, 32, 50, .7); display: flex; align-items: center; justify-content: center; padding: 16px; }
-#album[hidden] { display: none; }
+.overlay { position: fixed; inset: 0; background: rgba(40, 32, 50, .7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.overlay[hidden] { display: none; }
 .card { background: #fdeed5; border-radius: 20px; padding: 16px; width: min(320px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 10px; text-align: center; color: #5a4634; }
-#snapshot { height: min(46vh, 360px); display: flex; justify-content: center; }
-#snapshot svg { height: 100%; aspect-ratio: 1 / 2; border: 6px solid #fff; border-radius: 6px; }
-#snapshot .empty { width: 180px; border: 3px dashed #c99a6b; border-radius: 8px; display: grid; place-items: center; padding: 16px; }
+#pictures { display: flex; justify-content: center; gap: 10px; }
+figure { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+figure svg, figure .empty { height: min(34vh, 250px); aspect-ratio: 1 / 2; border: 5px solid #fff; border-radius: 6px; }
+figure .empty { border: 3px dashed #c99a6b; display: grid; place-items: center; padding: 8px; font-size: .85rem; }
+figure button { padding: 0 12px; }
+.middle { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+#wishList { list-style: none; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+#wishList li { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 12px; padding: 4px 8px; font-size: .9rem; }
+#wishList li.met { background: #dcefd2; }
+#wishList li span { flex: 1; }
+#wishList svg { width: 34px; height: 40px; flex: none; }
+#wishList b { width: 1.2em; text-align: center; color: #3f7d3a; font-size: 1.2rem; }
+.card p { font-size: .85rem; }
 .quiet { background: transparent; border-color: transparent; font-weight: 400; }
 
 .item { cursor: grab; }

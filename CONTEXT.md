@@ -27,6 +27,10 @@ _Avoid_: Slot, zone
 The place one of the few particular items needs to be before a room counts as finished.
 _Avoid_: Correct answer, target
 
+**Wish**:
+Something Ollie wants on a particular day about where items go relative to each other or to a surface. Unlike a sensible spot, it changes from day to day.
+_Avoid_: Clue, rule, task
+
 **Room**:
 The one place unpacked during a life stage. Each life stage has exactly one.
 _Avoid_: Level, chapter

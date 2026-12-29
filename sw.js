@@ -1,6 +1,6 @@
 // Bump VERSION whenever any file below changes, or phones keep the old copy.
-const VERSION = 'little-boxes-v1';
-const FILES = ['./', 'index.html', 'style.css', 'js/art.js', 'js/rules.js', 'js/audio.js', 'js/game.js',
+const VERSION = 'little-boxes-v2';
+const FILES = ['./', 'index.html', 'style.css', 'js/art.js', 'js/rules.js', 'js/puzzle.js', 'js/audio.js', 'js/game.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

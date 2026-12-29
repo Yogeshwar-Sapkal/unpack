@@ -31,12 +31,13 @@ const server = http.createServer((req, res) => {
     const p = new DOMPoint(x, y).matrixTransform(document.getElementById('room').getScreenCTM());
     return { x: p.x, y: p.y };
   }, [x, y]);
-  const get = () => page.evaluate(() => JSON.parse(localStorage.getItem('little-boxes-v1')));
+  const save = () => page.evaluate(() => JSON.parse(localStorage.getItem('little-boxes-v1')));
+  const get = async () => { const s = await save(); return s.rooms[s.room]; };
   const touch = (type, p) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [p] : [] });
   // Drags an item so that its bottom centre lands on (x, y) in room units.
   async function drag(id, x, y) {
     const pos = (await get()).items[id];
-    const h = await page.evaluate(id => ITEMS.find(i => i.id === id).h, id);
+    const h = await page.evaluate(id => room_.items.find(i => i.id === id).h, id);
     const grab = await screen(pos.x, pos.y - h / 2);
     const end = await screen(x, y - h / 2 + 36); // undo the above-the-finger lift
     await touch('touchStart', grab);
@@ -75,14 +76,14 @@ const server = http.createServer((req, res) => {
   await page.waitForTimeout(2300);
   await shot('4-evening.png');
   await page.locator('#albumBtn').tap();
-  assert.strictEqual(await page.locator('#snapshot .item').count(), 10);
+  assert.strictEqual(await page.locator('#pictures .item').count(), 10);
   await shot('5-album.png');
   await page.locator('#closeAlbum').tap();
 
   await page.locator('#muteBtn').tap();
   await page.reload();
   const saved = await get();
-  assert(saved.muted && saved.evening && saved.unpacked === 10, 'progress survives a reload');
+  assert((await save()).muted && saved.evening && saved.unpacked === 10, 'progress survives a reload');
   assert.strictEqual(await page.locator('#items .item').count(), 10);
 
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -102,10 +103,49 @@ const server = http.createServer((req, res) => {
   assert.strictEqual((await get()).items.rabbit.on, 'floor', 'mouse drag works');
   await shot('6-laptop.png');
 
+  // Age 11: open it, unpack, and grant the day's wishes by touch.
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.locator('#nextBtn').tap();
+  assert(await page.locator('#wishes').isVisible(), 'wishes are shown first');
+  await shot('7-wishes.png');
+  await page.locator('#closeWishes').tap();
+  for (let i = 0; i < 12; i++) await tapBox();
+  assert.strictEqual((await get()).unpacked, 12);
+  await shot('8-age11-unpacked.png');
+  const { solution } = await page.evaluate(() => puzzle);
+  for (const [id, p] of Object.entries(solution)) await drag(id, p.x, p.y);
+  await drag('telescope', 60, 560);
+  await drag('bag', 325, 560);
+  await shot('9-age11-finished.png');
+  assert.strictEqual(await page.locator('#wishBtn').textContent(), 'Wishes 7/7');
+  assert(await page.locator('#nightBtn').isVisible(), 'age 11 can be finished');
+  await page.locator('#wishBtn').tap();
+  await shot('10-granted.png');
+  await page.locator('#closeWishes').tap();
+  await page.locator('#nightBtn').tap();
+  await page.locator('#albumBtn').tap();
+  await shot('11-album.png');
+  await page.locator('#closeAlbum').tap();
+
+  // The next day brings new wishes and keeps the picture.
+  const before = JSON.stringify(await page.evaluate(() => puzzle.wishes));
+  await page.clock.setFixedTime(new Date(Date.now() + 86400000));
+  await page.reload();
+  const next = await get();
+  assert(next.unpacked === 0 && next.snapshot, 'new day, new boxes, picture kept');
+  assert.notStrictEqual(JSON.stringify(await page.evaluate(() => puzzle.wishes)), before, 'the wishes change');
+
+  // A save from the first version keeps its progress.
+  await page.evaluate(s => { localStorage.setItem('little-boxes-v1', JSON.stringify(s)); }, saved);
+  await page.reload();
+  assert.strictEqual((await get()).unpacked, 10, 'old saves carry over');
+
+  await page.setViewportSize({ width: 1366, height: 700 });
   await page.locator('#albumBtn').click();
   await page.locator('#resetBtn').click();
   await page.locator('#resetBtn').click();
   assert.strictEqual((await get()).unpacked, 0, 'start again empties the room');
+  assert((await get()).snapshot, 'and keeps the picture');
 
   assert.deepStrictEqual(errors, []);
   console.log('All checks passed.');
